@@ -1,0 +1,61 @@
+---
+layout: default
+title: Home
+body_class: home
+---
+<section class="hero">
+  <p class="eyebrow">Household Misura · Kingdom of Atlantia</p>
+  <h1>Measure is a Virtue</h1>
+  <p class="hero-lede">Class notes, research and guides on Renaissance dance, rapier, and the places they meet, from a household of teachers and students in the SCA.</p>
+  <div class="hero-actions">
+    <a class="btn btn--primary" href="{{ '/classes/' | relative_url }}">Browse classes</a>
+    <a class="btn" href="{{ '/resources/' | relative_url }}">Guides &amp; resources</a>
+    <a class="btn btn--quiet" href="{{ '/household/' | relative_url }}">Meet the household →</a>
+  </div>
+</section>
+
+{% assign home = site.data.home %}
+{% if home.featured %}
+<section class="section" aria-labelledby="featured-h">
+  <div class="section-head"><h2 id="featured-h">Featured</h2></div>
+  <div class="feature-grid">
+    {% for f in home.featured %}{% include feature-card.html f=f big=forloop.first %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if home.photos %}
+<section class="section" aria-labelledby="photos-h">
+  <div class="section-head"><h2 id="photos-h">Photos</h2></div>
+  <div class="photo-grid">
+    {% for p in home.photos %}
+    <figure class="photo">
+      {% if p.link %}<a href="{{ p.link }}">{% endif %}<img src="{{ p.src | relative_url }}" alt="{{ p.alt | default: p.caption | escape }}" loading="lazy">{% if p.link %}</a>{% endif %}
+      {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section split">
+  <div>
+    <div class="section-head"><h2>Recently taught</h2><a href="{{ '/classes/history/' | relative_url }}">Full history →</a></div>
+    {% assign rows = "" %}
+    {% for c in site.classes %}{% for t in c.taught %}{% capture row %}{{ t.date }}|{{ t.event }}|{{ c.url }}{% endcapture %}{% assign rows = rows | append: row | append: ";;" %}{% endfor %}{% endfor %}
+    {% assign rows = rows | split: ";;" | sort | reverse %}
+    <ul class="list-clean">
+    {% for r in rows limit: 5 %}{% assign p = r | split: "|" %}{% assign c = site.classes | where: "url", p[2] | first %}{% assign pd = p[0] %}
+      <li><a href="{{ c.url | relative_url }}">{{ c.title }}</a><span>{{ p[1] }} · {% include fmt-date.html d=pd %}</span></li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% if home.links %}
+  <div>
+    <div class="section-head"><h2>Elsewhere</h2></div>
+    <ul class="list-clean">
+      {% for l in home.links %}<li><a href="{{ l.url }}">{{ l.title }} ↗</a>{% if l.note %}<span>{{ l.note }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>

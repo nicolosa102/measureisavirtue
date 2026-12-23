@@ -1,0 +1,20 @@
+---
+layout: default
+title: Teaching History
+permalink: /classes/history/
+---
+{% include breadcrumb.html url="/classes/" label="Classes" %}
+<article>
+  <h1>Teaching History</h1>
+  <p class="lede">Every time a household member has taught a class, newest first. Built automatically from the class pages.</p>
+  {% assign rows = "" %}
+  {% for c in site.classes %}{% for t in c.taught %}{% capture row %}{{ t.date }}|{{ t.event }}|{{ c.url }}{% endcapture %}{% assign rows = rows | append: row | append: ";;" %}{% endfor %}{% endfor %}
+  {% assign rows = rows | split: ";;" | sort | reverse %}
+  {% assign year = "" %}
+  {% for r in rows %}{% assign p = r | split: "|" %}{% assign y = p[0] | slice: 0, 4 %}
+    {% if y != year %}{% unless forloop.first %}</ul>{% endunless %}<h2>{{ y }}</h2><ul class="history">{% assign year = y %}{% endif %}
+    {% assign c = site.classes | where: "url", p[2] | first %}
+    <li><span class="when">{% assign pd = p[0] %}{% include fmt-date.html d=pd %}</span> <span class="event">{{ p[1] }}</span> <a href="{{ c.url | relative_url }}">{{ c.title }}</a> <span class="muted">· {% include people.html keys=c.teachers %}</span></li>
+    {% if forloop.last %}</ul>{% endif %}
+  {% endfor %}
+</article>

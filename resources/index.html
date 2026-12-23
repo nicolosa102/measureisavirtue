@@ -1,0 +1,19 @@
+---
+layout: default
+title: Resources
+permalink: /resources/
+---
+<article>
+  <h1>Resources</h1>
+  <p class="lede">Guides, not classes: things we wish someone had told us.</p>
+  {% assign groups = "Dance: New to Dance|Dance: Growing as a Dancer & Teacher|Rapier: Inclusion & Building Better Practices|Rapier: URG and Female Fighters" | split: "|" %}
+  {% for g in groups %}
+    {% assign items = site.resources | where: "section", g | sort: "date" | reverse %}
+    <h2>{{ g }}</h2>
+    {% if items.size > 0 %}
+      <ul class="cards">{% for r in items %}<li class="card"><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p class="meta">{% include people.html keys=r.authors %} · {{ r.date | date: "%B %Y" }}</p><p>{{ r.summary }}</p></li>{% endfor %}</ul>
+    {% else %}
+      <p class="muted">Coming soon.</p>
+    {% endif %}
+  {% endfor %}
+</article>

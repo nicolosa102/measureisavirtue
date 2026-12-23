@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% include breadcrumb.html url="/classes/" label="Classes" %}
+<article class="prose">
+  <h1>{{ page.title }}</h1>
+  {% assign lv = site.data.levels | where: "key", page.level | first %}
+  {% assign taught = page.taught | sort: "date" | reverse %}
+  <aside class="glance" aria-label="At a glance">
+    <p class="glance-label">At a glance</p>
+    <p class="glance-summary">{{ page.summary }}</p>
+    <dl>
+      <dt>Taught by</dt><dd>{% include people.html keys=page.teachers %}</dd>
+      <dt>Level</dt><dd>{{ lv.name | default: page.level }}</dd>
+      <dt>Topics</dt><dd class="tags">{% include topics.html keys=page.topics %}</dd>
+      <dt>Taught</dt>
+      <dd><ul class="taught">{% for t in taught %}<li>{% include fmt-date.html d=t.date %} · {{ t.event }}{% if t.note %} <span class="muted">({{ t.note }})</span>{% endif %}</li>{% endfor %}</ul></dd>
+      {% if page.handouts %}<dt>Handouts</dt><dd><ul class="plain">{% for h in page.handouts %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
+    </dl>
+    {% if page.covered %}
+    <p class="glance-label">What's covered</p>
+    <ul>{% for item in page.covered %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  </aside>
+
+  {% if page.recording %}
+  <h2>Recording</h2>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.recording }}" title="Recording of {{ page.title }}" loading="lazy" allowfullscreen></iframe></div>
+  {% endif %}
+
+  {{ content }}
+
+  {% if page.sources %}
+  <h2 id="sources">Sources</h2>
+  <ol class="sources">{% for s in page.sources %}<li>{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.note %}. {{ s.note }}{% endif %}</li>{% endfor %}</ol>
+  {% endif %}
+
+  {% if page.related %}
+  <h2>Related</h2>
+  <ul>{% for r in page.related %}{% assign doc = site.documents | where: "url", r | first %}{% if doc %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endif %}{% endfor %}</ul>
+  {% endif %}
+</article>

@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+# FRONT PAGE: edit this file to change what's highlighted.
+# Order here = order on the page. The first featured item is shown large.
+# ─────────────────────────────────────────────────────────────
+
+# Classes, guides or research on this site: just give the page's address.
+# Optional: "blurb" replaces the summary; "image" adds a picture.
+featured:
+  - url: /classes/clothing-and-dance-movement/
+  - url: /classes/leading-and-following/
+  - url: /resources/balancing-a-european-ball/
+  - url: /classes/tesara/
+
+# Photos: put the file in /files/photos/ (or use a full web address).
+photos:
+  - src: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2020/03/confesse_arrangement.jpg
+    caption: Isenfir's reconstruction of Confesse, Kingdom Arts & Sciences 2020
+    link: https://nicolosadeisenfir.wordpress.com/2020/03/05/isenfirs-reconstruction-of-confesse-for-kingdom-arts-sciences-festival-2020/
+  - src: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2018/07/img_0252.jpg
+    caption: Nicolosa (caption to confirm)
+
+# Links to other sites.
+links:
+  - title: University of Atlantia
+    url: https://university.atlantia.sca.org
+    note: Classes three times a year
+  - title: Atlantian Academie of Dance
+    url: https://dance.atlantia.sca.org
+    note: Dance in the Kingdom of Atlantia
+  - title: Academie de Espee
+    url: https://www.academiedespee.com
+    note: Atlantia's rapier academy
+  - title: Grace's Lace
+    url: https://pysankigirl.wixsite.com/graceslace
+    note: Grace Gamble's work

@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% include breadcrumb.html url="/household/" label="Household" %}
+<article class="prose">
+  <h1>{{ page.title }}</h1>
+  {% if page.roles %}<p class="lede">{{ page.roles }}</p>{% endif %}
+  {{ content }}
+  {% assign mine = site.classes | where_exp: "c", "c.teachers contains page.key" | sort: "title" %}
+  {% if mine.size > 0 %}
+  <h2>Classes</h2>
+  <ul class="cards">{% for c in mine %}{% include class-card.html c=c %}{% endfor %}</ul>
+  {% endif %}
+  {% assign res = site.resources | concat: site.research | where_exp: "r", "r.authors contains page.key" %}
+  {% if res.size > 0 %}
+  <h2>Guides &amp; research</h2>
+  <ul>{% for r in res %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a> <span class="muted">· {{ r.date | date: "%Y" }}</span></li>{% endfor %}</ul>
+  {% endif %}
+</article>

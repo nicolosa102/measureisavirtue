@@ -1,0 +1,1 @@
+{%- for k in include.keys -%}{%- assign tp = site.data.topics | where: "key", k | first -%}<a class="tag" href="{{ '/classes/' | relative_url }}?topic={{ k }}">{{ tp.name | default: k }}</a>{%- endfor -%}

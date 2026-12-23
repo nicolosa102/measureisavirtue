@@ -1,0 +1,1 @@
+{%- assign d = include.d | append: "" -%}{%- if d.size == 7 -%}{{ d | append: "-01" | date: "%B %Y" }}{%- elsif d.size == 4 -%}{{ d }}{%- else -%}{{ d | date: "%-d %B %Y" }}{%- endif -%}

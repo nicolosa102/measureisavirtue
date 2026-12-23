@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% if page.collection == "research" %}{% include breadcrumb.html url="/research/" label="Research" %}{% else %}{% include breadcrumb.html url="/resources/" label="Resources" %}{% endif %}
+<article class="prose">
+  <h1>{{ page.title }}</h1>
+  <aside class="glance" aria-label="At a glance">
+    <p class="glance-label">At a glance</p>
+    <p class="glance-summary">{{ page.summary }}</p>
+    <dl>
+      <dt>By</dt><dd>{% include people.html keys=page.authors %}</dd>
+      {% if page.audience %}<dt>For</dt><dd>{{ page.audience }}</dd>{% endif %}
+      <dt>First published</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd>
+      {% if page.updated %}<dt>Updated</dt><dd>{{ page.updated | date: "%-d %B %Y" }}</dd>{% endif %}
+    </dl>
+  </aside>
+  {{ content }}
+</article>

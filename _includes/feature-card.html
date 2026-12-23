@@ -1,0 +1,26 @@
+{%- assign f = include.f -%}
+{%- assign doc = site.documents | where: "url", f.url | first -%}
+{%- if doc -%}
+  {%- case doc.collection -%}
+    {%- when "classes" -%}{%- assign kind = "Class" -%}
+    {%- when "resources" -%}{%- assign kind = "Guide" -%}
+    {%- when "research" -%}{%- assign kind = "Research" -%}
+    {%- else -%}{%- assign kind = "Page" -%}
+  {%- endcase -%}
+  {%- assign img = f.image | default: doc.image -%}
+  {%- if img == nil and doc.recording -%}{%- capture img -%}https://i.ytimg.com/vi/{{ doc.recording }}/hqdefault.jpg{%- endcapture -%}{%- endif -%}
+  {%- assign who = doc.teachers | default: doc.authors -%}
+  {%- assign last = nil -%}{%- if doc.taught -%}{%- assign last = doc.taught | sort: "date" | last -%}{%- endif -%}
+<a class="feature{% if include.big %} feature--big{% endif %} feature--{{ kind | downcase }}" href="{{ doc.url | relative_url }}">
+  <div class="feature-media">
+    {%- if img -%}<img src="{{ img }}" alt="" loading="lazy">{%- if doc.recording -%}<span class="play" aria-hidden="true">▶</span>{%- endif -%}
+    {%- else -%}<span class="feature-mark" aria-hidden="true">{{ doc.title | slice: 0 }}</span>{%- endif -%}
+  </div>
+  <div class="feature-body">
+    <p class="eyebrow">{{ kind }}{% if doc.recording %} · Video{% endif %}</p>
+    <h3>{{ doc.title }}</h3>
+    <p>{{ f.blurb | default: doc.summary }}</p>
+    <p class="feature-meta">{% for t in who %}{% assign m = site.members | where: "key", t | first %}{{ m.title | default: t }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if last %} · {% include fmt-date.html d=last.date %}{% elsif doc.date %} · {{ doc.date | date: "%B %Y" }}{% endif %}</p>
+  </div>
+</a>
+{%- endif -%}

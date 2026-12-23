@@ -1,0 +1,1 @@
+{%- for t in include.keys -%}{%- assign m = site.members | where: "key", t | first -%}{%- if m -%}<a href="{{ m.url | relative_url }}">{{ m.title }}</a>{%- else -%}{{ t }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}

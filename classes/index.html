@@ -1,0 +1,34 @@
+---
+layout: default
+title: Classes
+permalink: /classes/
+---
+<article>
+  <h1>Classes</h1>
+  <p class="lede">Every class has one page that stays put. If a class is taught again, the new date is added there. Filter by topic, level or teacher, or see the <a href="{{ '/classes/history/' | relative_url }}">full teaching history</a>.</p>
+
+  <div class="filters" data-filters>
+    <div class="filter-group" role="group" aria-label="Topic">
+      <span class="filter-label">Topic</span>
+      <button type="button" data-filter="topic" data-value="" aria-pressed="true">All</button>
+      {% assign areas = site.data.topics | group_by: "area" %}
+      {% for a in areas %}{% for tp in a.items %}{% assign used = site.classes | where_exp: "c", "c.topics contains tp.key" %}{% if used.size > 0 %}<button type="button" data-filter="topic" data-value="{{ tp.key }}" aria-pressed="false">{{ tp.name }}</button>{% endif %}{% endfor %}{% endfor %}
+    </div>
+    <div class="filter-group" role="group" aria-label="Level">
+      <span class="filter-label">Level</span>
+      <button type="button" data-filter="level" data-value="" aria-pressed="true">All</button>
+      {% for lv in site.data.levels %}{% assign used = site.classes | where: "level", lv.key %}{% if used.size > 0 %}<button type="button" data-filter="level" data-value="{{ lv.key }}" aria-pressed="false">{{ lv.name }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="filter-group" role="group" aria-label="Teacher">
+      <span class="filter-label">Teacher</span>
+      <button type="button" data-filter="teacher" data-value="" aria-pressed="true">All</button>
+      {% for m in site.members %}{% assign used = site.classes | where_exp: "c", "c.teachers contains m.key" %}{% if used.size > 0 %}<button type="button" data-filter="teacher" data-value="{{ m.key }}" aria-pressed="false">{{ m.title }}</button>{% endif %}{% endfor %}
+    </div>
+  </div>
+
+  <ul class="cards" data-class-list>
+    {% assign sorted = site.classes | sort: "title" %}
+    {% for c in sorted %}{% include class-card.html c=c %}{% endfor %}
+  </ul>
+  <p class="muted" data-empty hidden>No classes match those filters yet.</p>
+</article>

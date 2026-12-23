@@ -1,0 +1,10 @@
+# key: used in class files · name: shown on site · area: Dance / Rapier / Dance & Rapier
+- { key: english-country, name: English Country, area: Dance }
+- { key: gresley, name: Gresley, area: Dance }
+- { key: 15c-italian, name: 15th c. Italian, area: Dance }
+- { key: 16c-italian, name: 16th c. Italian, area: Dance }
+- { key: dance-clothing, name: Clothing & Movement, area: Dance }
+- { key: teaching-dance, name: Teaching & Running Balls, area: Dance }
+- { key: rapier-inclusion, name: Inclusion, area: Rapier }
+- { key: rapier-technique, name: Technique, area: Rapier }
+- { key: dance-and-rapier, name: Dance & Rapier, area: Dance & Rapier }

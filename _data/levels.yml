@@ -1,0 +1,4 @@
+- { key: beginner, name: Beginner }
+- { key: intermediate, name: Intermediate }
+- { key: advanced, name: Advanced }
+- { key: all, name: All levels }

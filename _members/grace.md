@@ -1,0 +1,9 @@
+---
+title: Grace Gamble
+key: grace
+order: 2
+roles: Laurel
+summary: Grace's work lives on her own site, Grace's Lace.
+external: https://pysankigirl.wixsite.com/graceslace
+---
+Grace's work lives on her own site: [Grace's Lace](https://pysankigirl.wixsite.com/graceslace).

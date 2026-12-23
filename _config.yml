@@ -1,0 +1,41 @@
+title: Measure is a Virtue
+tagline: Household Misura · Kingdom of Atlantia
+description: Class notes, research, and resources from Household Misura in the SCA Kingdom of Atlantia.
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: pretty
+
+collections:
+  classes:
+    output: true
+    permalink: /classes/:name/
+  resources:
+    output: true
+    permalink: /resources/:name/
+  research:
+    output: true
+    permalink: /research/:name/
+  members:
+    output: true
+    permalink: /household/:name/
+
+defaults:
+  - scope: { path: "", type: classes }
+    values: { layout: class }
+  - scope: { path: "", type: resources }
+    values: { layout: resource }
+  - scope: { path: "", type: research }
+    values: { layout: resource }
+  - scope: { path: "", type: members }
+    values: { layout: member }
+  - scope: { path: "" }
+    values: { layout: page }
+
+nav:
+  - { title: Classes, url: /classes/ }
+  - { title: Resources, url: /resources/ }
+  - { title: Research, url: /research/ }
+  - { title: Household, url: /household/ }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

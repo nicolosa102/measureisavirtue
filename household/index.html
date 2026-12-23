@@ -1,0 +1,28 @@
+---
+layout: default
+title: Household
+permalink: /household/
+---
+<article>
+  <h1>Household Misura</h1>
+  <p class="lede">The people behind the site, and the idea behind the name.</p>
+
+  <section class="name-story" id="the-name" aria-labelledby="the-name-h">
+    <p class="eyebrow">About the name</p>
+    <h2 id="the-name-h">Measure is a Virtue</h2>
+    <p><strong>Misura</strong> is Italian for <em>measure</em>.</p>
+    <blockquote><p><strong>Prototype placeholder.</strong> This will hold Nicolosa's heraldry documentation showing that <em>measure</em> was considered a virtue in period, used in the same way as <em>art</em> and <em>grace</em>.</p></blockquote>
+  </section>
+
+  <h2>Members</h2>
+  <ul class="cards members">
+    {% assign ms = site.members | sort: "order" %}
+    {% for m in ms %}
+    <li class="card">
+      <h3>{% if m.external %}<a href="{{ m.external }}">{{ m.title }} ↗</a>{% else %}<a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% endif %}</h3>
+      {% if m.roles %}<p class="meta">{{ m.roles }}</p>{% endif %}
+      <p>{{ m.summary }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</article>
