@@ -170,4 +170,6 @@ ul.plain, ul.taught { list-style: none; padding: 0 !important; }
   .feature:not(.feature--big):nth-child(2n):last-child .feature-media { aspect-ratio: auto; width: 38%; flex: none; }
 }
 @media (max-width: 52rem) { .site-header { position: static; } }
-.photo img { object-position: center 30%; }
+.photo img { object-position: center 12%; }
+.video + .video { margin-top: 1.25rem; }
+.video-title { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }

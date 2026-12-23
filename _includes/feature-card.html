@@ -8,16 +8,16 @@
     {%- else -%}{%- assign kind = "Page" -%}
   {%- endcase -%}
   {%- assign img = f.image | default: doc.image -%}
-  {%- if img == nil and doc.recording -%}{%- capture img -%}https://i.ytimg.com/vi/{{ doc.recording }}/hqdefault.jpg{%- endcapture -%}{%- endif -%}
+  {%- assign vid = doc.recording | default: doc.videos.first.id -%}{%- if img == nil and vid -%}{%- capture img -%}https://i.ytimg.com/vi/{{ vid }}/hqdefault.jpg{%- endcapture -%}{%- endif -%}
   {%- assign who = doc.teachers | default: doc.authors -%}
   {%- assign last = nil -%}{%- if doc.taught -%}{%- assign last = doc.taught | sort: "date" | last -%}{%- endif -%}
 <a class="feature{% if include.big %} feature--big{% endif %} feature--{{ kind | downcase }}" href="{{ doc.url | relative_url }}">
   <div class="feature-media">
-    {%- if img -%}<img src="{{ img }}" alt="" loading="lazy">{%- if doc.recording -%}<span class="play" aria-hidden="true">▶</span>{%- endif -%}
+    {%- if img -%}<img src="{{ img }}" alt="" loading="lazy">{%- if vid -%}<span class="play" aria-hidden="true">▶</span>{%- endif -%}
     {%- else -%}<span class="feature-mark" aria-hidden="true">{{ doc.title | slice: 0 }}</span>{%- endif -%}
   </div>
   <div class="feature-body">
-    <p class="eyebrow">{{ kind }}{% if doc.recording %} · Video{% endif %}</p>
+    <p class="eyebrow">{{ kind }}{% if vid or doc.playlist %} · Video{% endif %}</p>
     <h3>{{ doc.title }}</h3>
     <p>{{ f.blurb | default: doc.summary }}</p>
     <p class="feature-meta">{% include people.html keys=who short=true nolink=true %}{% if last %} · {% include fmt-date.html d=last.date %}{% elsif doc.date %} · {{ doc.date | date: "%B %Y" }}{% endif %}</p>

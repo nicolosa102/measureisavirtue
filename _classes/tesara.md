@@ -11,9 +11,9 @@ taught:
     event: Pennsic 2022
 handouts:
   - title: Class handout (2022)
-    url: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2022/07/classhandout_tesara_2022.pdf
+    url: /files/nicolosa/classhandout_tesara_2022.pdf
   - title: Class handout (2019)
-    url: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2019/03/classhandout_tesara.pdf
+    url: /files/nicolosa/classhandout_tesara.pdf
 covered:
   - The eight parts of the dance and how they fit the music
   - Saltarelli, doppii, movimenti and the quick-step variant

@@ -11,12 +11,12 @@ featured:
   - url: /resources/balancing-a-european-ball/
   - url: /classes/tesara/
 
-# Photos: put the file in /files/photos/ (or use a full web address).
+# Photos: put the file in /files/<person>/images/ (or use a full web address).
 photos:
-  - src: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2020/03/confesse_arrangement.jpg
+  - src: /files/nicolosa/images/confesse_arrangement.jpg
     caption: Isenfir's reconstruction of Confesse, Kingdom Arts & Sciences 2020
     link: https://nicolosadeisenfir.wordpress.com/2020/03/05/isenfirs-reconstruction-of-confesse-for-kingdom-arts-sciences-festival-2020/
-  - src: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2018/07/img_0252.jpg
+  - src: /files/nicolosa/images/nicolosa-2018.jpg
     caption: Nicolosa (caption to confirm)
 
 # Links to other sites.

@@ -10,12 +10,13 @@ layout: default
     <p class="glance-label">At a glance</p>
     <p class="glance-summary">{{ page.summary }}</p>
     <dl>
-      <dt>{% if page.kind == "ball" %}Hosted by{% else %}Taught by{% endif %}</dt><dd>{% include people.html keys=page.teachers %}</dd>
+      <dt>{% if page.kind == "ball" %}From the household{% else %}Taught by{% endif %}</dt><dd>{% include people.html keys=page.teachers %}{% if page.with %}, with {{ page.with }}{% endif %}</dd>
+      {% if page.roles %}<dt>Roles</dt><dd>{{ page.roles }}</dd>{% endif %}
       {% if lv %}<dt>Level</dt><dd>{{ lv.name }}</dd>{% endif %}
-      <dt>Topics</dt><dd class="tags">{% include topics.html keys=page.topics %}</dd>
+      {% if page.topics.size > 0 %}<dt>Topics</dt><dd class="tags">{% include topics.html keys=page.topics %}</dd>{% endif %}
       <dt>{% if page.kind == "ball" %}When{% else %}Taught{% endif %}</dt>
       <dd><ul class="taught">{% for t in taught %}<li>{% include fmt-date.html d=t.date %} · {{ t.event }}{% if t.note %} <span class="muted">({{ t.note }})</span>{% endif %}</li>{% endfor %}</ul></dd>
-      {% if page.handouts %}<dt>{% if page.kind == "ball" %}Booklet &amp; set list{% else %}Handouts{% endif %}</dt><dd><ul class="plain">{% for h in page.handouts %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
+      {% if page.handouts %}<dt>{% if page.kind == "ball" %}Booklet &amp; set list{% else %}Handouts{% endif %}</dt><dd><ul class="plain">{% for h in page.handouts %}<li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
     </dl>
     {% if page.covered %}
     <p class="glance-label">What's covered</p>
@@ -23,9 +24,11 @@ layout: default
     {% endif %}
   </aside>
 
-  {% if page.recording %}
-  <h2>Recording</h2>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.recording }}" title="Recording of {{ page.title }}" loading="lazy" allowfullscreen></iframe></div>
+  {% if page.recording or page.videos or page.playlist %}
+  <h2>{% if page.videos.size > 1 or page.playlist %}Videos{% else %}Recording{% endif %}</h2>
+  {% if page.recording %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.recording }}" title="Recording of {{ page.title }}" loading="lazy" allowfullscreen></iframe></div>{% endif %}
+  {% if page.playlist %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={{ page.playlist }}" title="{{ page.title }} video playlist" loading="lazy" allowfullscreen></iframe></div>{% endif %}
+  {% for v in page.videos %}{% if v.title %}<h3 class="video-title">{{ v.title }}</h3>{% endif %}<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title | default: page.title }}" loading="lazy" allowfullscreen></iframe></div>{% endfor %}
   {% endif %}
 
   {{ content }}

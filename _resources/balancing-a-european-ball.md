@@ -15,7 +15,7 @@ summary: A month-out checklist for running a ball that's fun for every level, co
 - Plan for feast running long
 - Draft and post the set list
 - Coordinate with the band leader
-- Make a booklet for this ball ([example: Pennsic 2017, Under the Sea](https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2017/04/2017_pennsicunderthesea.pdf))
+- Make a booklet for this ball ([example: Pennsic 2017, Under the Sea](/files/nicolosa/2017_pennsicunderthesea.pdf))
 
 ## Building the set list
 

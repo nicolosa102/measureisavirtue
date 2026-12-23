@@ -40,7 +40,7 @@ body_class: home
 
 <section class="section split">
   <div>
-    <div class="section-head"><h2>Recently taught</h2><a href="{{ '/classes/history/' | relative_url }}">Full history →</a></div>
+    <div class="section-head"><h2>Recent classes &amp; balls</h2><a href="{{ '/classes/history/' | relative_url }}">Full history →</a></div>
     {% assign rows = "" %}
     {% for c in site.classes %}{% for t in c.taught %}{% capture row %}{{ t.date }}|{{ t.event }}|{{ c.url }}{% endcapture %}{% assign rows = rows | append: row | append: ";;" %}{% endfor %}{% endfor %}
     {% assign rows = rows | split: ";;" | sort | reverse %}

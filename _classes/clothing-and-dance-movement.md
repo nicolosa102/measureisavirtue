@@ -10,7 +10,7 @@ taught:
 recording: _e41YDyAQKQ
 handouts:
   - title: Class handout
-    url: https://nicolosadeisenfir.wordpress.com/wp-content/uploads/2022/02/danceclothing_final-1.pdf
+    url: /files/nicolosa/danceclothing_final.pdf
 covered:
   - Skirts, farthingales and trains, and why the manuals call for small steps
   - Swords and capes on the dance floor
