@@ -7,18 +7,27 @@ roles: Laurel · Cadet to Geoffrey Gamble · Shire of Isenfir
 op: https://op.atlantia.sca.org/op_ind.php?atlantian_id=3971
 summary: Renaissance dance teacher and rapier fencer, exploring where the two meet.
 ---
-> **Prototype draft.** Based on the current WordPress Home and About pages (last updated July 2024). Final text is yours to write.
+Maestra Nicolosa de Misura d'Isenfir is located in the Shire of Isenfir.
 
-Maestra Nicolosa lives in the Shire of Isenfir and has taught more than 125 distinct period choreographies.
+## Current interests and involvement
 
-**Current interests**
-
-- **European Renaissance dance:** especially the Italian dance manuals, their rules of behavior, and teaching new teachers
-- **Rapier:** tourneys and melees, organizing practices, and building the rapier track at University
-- **Where dance and rapier cross over**
+- **European Renaissance dance**
+  - Especially the Italian dance manuals
+  - Special focus: rules of behavior based on the manuals
+  - Teaching and encouraging new teachers
+- **Rapier**
+  - Tourneys and melees
+  - Organizing practices
+  - Dean of Rapier: track organizer for University
+- **Cross-over of dance and rapier**
 - **University of Atlantia**
+  - Deputy Webminister
 
-**SCA resume**
+Nicolosa maintains the [Isenfir Dance Book](/resources/isenfir-dance-book/), which is freely available. While the book does not contain all dances, in the latest count she has taught over 125 distinct choreographies across all known European styles and dance masters, and feels comfortable learning new ones from print material to reconstruct and teach.
 
-- Living resume *(coming soon)*
-- Resume at elevation to the Laurel, kept as an example for those on the path *(coming soon)*
+For many Atlantian records she goes by Nicolosa de Isenfir, due to the fun that apostrophes can do to electronic records systems.
+
+## SCA resume
+
+- [Living resume](/household/nicolosa/resume/): service, leadership, teaching and rapier, kept current.
+- Resume at elevation to the Laurel (November 2021), kept as an example for those on the path. *(Coming soon.)*

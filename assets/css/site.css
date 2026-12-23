@@ -177,3 +177,5 @@ ul.plain, ul.taught { list-style: none; padding: 0 !important; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: .35rem .6rem; border-bottom: 1px solid #e6e0d8; }
 .prose th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #6b5f55; }
 .prose td:first-child { white-space: nowrap; width: 4.5rem; color: #6b5f55; }
+.class-list { columns: 2 18rem; column-gap: 2rem; padding-left: 1.1rem; }
+.class-list li { break-inside: avoid; margin-bottom: .35rem; }

@@ -12,4 +12,6 @@ covered:
   - Timing, measure and tempo in fencing
   - Reading an opponent like a partner
 ---
-> **Prototype draft.** Summarized from the Class Documentation page. No handout was posted for this class.
+> Learn how modern East coast swing dance can enable your fencing prowess. Cross train both mental and physical skills that benefit both directions. Period fencing is most often explained in terms of measure and tempo and are also fundamental to successful swing dance. Being able to follow and anticipate the activities of others, either the dance partner or other couples, develops critical timing and evaluation skills useful in reading your sparring opponent. Leading in dance builds mental and muscle memory of quickly deciding potential next moves and providing the appropriate invitation/lead.
+
+A 90-minute workshop. No handout was posted for this class.

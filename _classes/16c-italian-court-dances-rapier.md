@@ -9,4 +9,6 @@ taught:
     event: Dance Fight (Maryland KdF)
     note: evening class
 ---
-> **Prototype draft.** Summarized from the Class Documentation page. No handout was posted for this class.
+> Learn three 16th Century Italian court dances that were contemporary with the Italian fencing manuals. The three dances will be a mix of stately, lively, and showy: all will be fun and doable for all experience levels. Through doing the footwork and choreography we shall see the similarities that cross over to fencing, including that the lead position would be performing the dances with a rapier in a hanger.
+
+An evening dance class. No handout was posted for this class.

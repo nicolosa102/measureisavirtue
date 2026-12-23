@@ -9,8 +9,13 @@ layout: default
   {{ content }}
   {% assign mine = site.classes | where_exp: "c", "c.teachers contains page.key" | sort: "title" %}
   {% if mine.size > 0 %}
-  <h2>Classes</h2>
+  <h2>Classes &amp; balls <span class="muted">({{ mine.size }})</span></h2>
+  {% if mine.size > 8 %}
+  <p><a href="{{ '/classes/?teacher=' | append: page.key | relative_url }}">Browse and filter all of them →</a> · <a href="{{ '/classes/history/' | relative_url }}">Teaching history</a></p>
+  <ul class="class-list">{% for c in mine %}<li><a href="{{ c.url | relative_url }}">{{ c.title }}</a>{% if c.kind == "ball" %} <span class="tag">Ball</span>{% endif %}</li>{% endfor %}</ul>
+  {% else %}
   <ul class="cards">{% for c in mine %}{% include class-card.html c=c %}{% endfor %}</ul>
+  {% endif %}
   {% endif %}
   {% assign res = site.resources | concat: site.research | where_exp: "r", "r.authors contains page.key" %}
   {% if res.size > 0 %}

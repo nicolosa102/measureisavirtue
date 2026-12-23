@@ -8,11 +8,16 @@ layout: default
     <p class="glance-label">At a glance</p>
     <p class="glance-summary">{{ page.summary }}</p>
     <dl>
-      <dt>By</dt><dd>{% include people.html keys=page.authors %}</dd>
+      <dt>By</dt><dd>{% include people.html keys=page.authors %}{% if page.with %}, with {{ page.with }}{% endif %}</dd>
       {% if page.audience %}<dt>For</dt><dd>{{ page.audience }}</dd>{% endif %}
       <dt>First published</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd>
       {% if page.updated %}<dt>Updated</dt><dd>{{ page.updated | date: "%-d %B %Y" }}</dd>{% endif %}
     </dl>
   </aside>
   {{ content }}
+
+  {% if page.related %}
+  <h2>Related</h2>
+  <ul>{% for r in page.related %}{% assign doc = site.documents | where: "url", r | first %}{% if doc %}<li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>{% endif %}{% endfor %}</ul>
+  {% endif %}
 </article>
