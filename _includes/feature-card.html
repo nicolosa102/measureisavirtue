@@ -20,7 +20,7 @@
     <p class="eyebrow">{{ kind }}{% if doc.recording %} · Video{% endif %}</p>
     <h3>{{ doc.title }}</h3>
     <p>{{ f.blurb | default: doc.summary }}</p>
-    <p class="feature-meta">{% for t in who %}{% assign m = site.members | where: "key", t | first %}{{ m.title | default: t }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if last %} · {% include fmt-date.html d=last.date %}{% elsif doc.date %} · {{ doc.date | date: "%B %Y" }}{% endif %}</p>
+    <p class="feature-meta">{% include people.html keys=who short=true nolink=true %}{% if last %} · {% include fmt-date.html d=last.date %}{% elsif doc.date %} · {{ doc.date | date: "%B %Y" }}{% endif %}</p>
   </div>
 </a>
 {%- endif -%}

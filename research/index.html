@@ -7,7 +7,7 @@ permalink: /research/
   <h1>Research</h1>
   <p class="lede">Longer projects. Some belong to one of us; some we work on together.</p>
   {% if site.research.size > 0 %}
-    <ul class="cards">{% for r in site.research %}<li class="card"><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p class="meta">{% include people.html keys=r.authors %}</p><p>{{ r.summary }}</p></li>{% endfor %}</ul>
+    <ul class="cards">{% for r in site.research %}<li class="card"><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p class="meta">{% include people.html keys=r.authors short=true %}</p><p>{{ r.summary }}</p></li>{% endfor %}</ul>
   {% endif %}
   <h2>Dance &amp; Rapier</h2>
   <p class="muted">A gentle courtier of the period was expected both to dance and to fence. This section will gather research where the two meet. Coming as the research grows.</p>

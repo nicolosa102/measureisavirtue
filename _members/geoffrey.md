@@ -1,5 +1,6 @@
 ---
 title: Geoffrey Gamble
+short: Geoffrey
 key: geoffrey
 order: 1
 roles: Master of Defense

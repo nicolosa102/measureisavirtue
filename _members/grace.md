@@ -1,5 +1,6 @@
 ---
 title: Grace Gamble
+short: Grace
 key: grace
 order: 2
 roles: Laurel

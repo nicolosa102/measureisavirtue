@@ -3,7 +3,7 @@
 {%- assign last = c.taught | sort: "date" | last -%}
 <li class="card" data-topics="{{ c.topics | join: ' ' }}" data-level="{{ c.level }}" data-teachers="{{ c.teachers | join: ' ' }}">
   <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
-  <p class="meta">{% include people.html keys=c.teachers %} · {{ lv.name | default: c.level }}{% if last %} · last taught {% include fmt-date.html d=last.date %}{% endif %}</p>
+  <p class="meta">{% include people.html keys=c.teachers short=true %} · {{ lv.name | default: c.level }}{% if last %} · last taught {% include fmt-date.html d=last.date %}{% endif %}</p>
   <p>{{ c.summary }}</p>
   <p class="tags">{% include topics.html keys=c.topics %}</p>
 </li>

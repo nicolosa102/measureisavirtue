@@ -14,7 +14,7 @@ permalink: /classes/history/
   {% for r in rows %}{% assign p = r | split: "|" %}{% assign y = p[0] | slice: 0, 4 %}
     {% if y != year %}{% unless forloop.first %}</ul>{% endunless %}<h2>{{ y }}</h2><ul class="history">{% assign year = y %}{% endif %}
     {% assign c = site.classes | where: "url", p[2] | first %}
-    <li><span class="when">{% assign pd = p[0] %}{% include fmt-date.html d=pd %}</span> <span class="event">{{ p[1] }}</span> <a href="{{ c.url | relative_url }}">{{ c.title }}</a> <span class="muted">· {% include people.html keys=c.teachers %}</span></li>
+    <li><span class="when">{% assign pd = p[0] %}{% include fmt-date.html d=pd %}</span> <span class="event">{{ p[1] }}</span> <a href="{{ c.url | relative_url }}">{{ c.title }}</a> <span class="muted">· {% include people.html keys=c.teachers short=true %}</span></li>
     {% if forloop.last %}</ul>{% endif %}
   {% endfor %}
 </article>

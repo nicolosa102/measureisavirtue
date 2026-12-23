@@ -1,5 +1,6 @@
 ---
 title: "Morgan of the Burial Shrew"
+short: Morgan
 key: morgan
 order: 5
 roles: Apprentice to Nicolosa

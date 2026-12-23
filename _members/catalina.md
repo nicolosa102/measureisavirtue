@@ -1,5 +1,6 @@
 ---
 title: "Catalina d'Isenfir"
+short: Catalina
 key: catalina
 order: 6
 roles: Apprentice to Nicolosa

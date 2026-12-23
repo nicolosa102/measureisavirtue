@@ -22,7 +22,7 @@ permalink: /classes/
     <div class="filter-group" role="group" aria-label="Teacher">
       <span class="filter-label">Teacher</span>
       <button type="button" data-filter="teacher" data-value="" aria-pressed="true">All</button>
-      {% for m in site.members %}{% assign used = site.classes | where_exp: "c", "c.teachers contains m.key" %}{% if used.size > 0 %}<button type="button" data-filter="teacher" data-value="{{ m.key }}" aria-pressed="false">{{ m.title }}</button>{% endif %}{% endfor %}
+      {% for m in site.members %}{% assign used = site.classes | where_exp: "c", "c.teachers contains m.key" %}{% if used.size > 0 %}<button type="button" data-filter="teacher" data-value="{{ m.key }}" aria-pressed="false">{{ m.short | default: m.title }}</button>{% endif %}{% endfor %}
     </div>
   </div>
 

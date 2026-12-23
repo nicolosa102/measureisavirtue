@@ -1,5 +1,6 @@
 ---
-title: "Brigida de Ponza d'Isenfir"
+title: "Brigida d'Isenfir di Ponza"
+short: Brigida
 key: brigida
 order: 7
 roles: Apprentice to Nicolosa

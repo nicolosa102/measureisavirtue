@@ -1,5 +1,6 @@
 ---
 title: Sydney Talbot
+short: Sydney
 key: sydney
 order: 3
 roles: Apprentice to Grace Gamble

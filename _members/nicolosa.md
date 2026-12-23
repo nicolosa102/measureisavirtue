@@ -1,5 +1,6 @@
 ---
-title: Nicolosa de Misura d'Isenfir
+title: Nicolosa de Misura
+short: Nicolosa
 key: nicolosa
 order: 4
 roles: Laurel · Cadet to Geoffrey Gamble · Shire of Isenfir
