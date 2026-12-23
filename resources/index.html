@@ -5,8 +5,8 @@ permalink: /resources/
 ---
 <article>
   <h1>Resources</h1>
-  <p class="lede">Guides, not classes: things we wish someone had told us.</p>
-  {% assign groups = "Dance: New to Dance|Dance: Growing as a Dancer & Teacher|Rapier: Inclusion & Building Better Practices|Rapier: URG and Female Fighters" | split: "|" %}
+  <p class="lede">Guides, not classes: things we wish someone had told us about dance, rapier, and arts &amp; sciences in general.</p>
+  {% assign groups = "Dance: New to Dance|Dance: Growing as a Dancer & Teacher|Rapier: Inclusion & Building Better Practices|Rapier: URG and Female Fighters|Arts & Sciences: General" | split: "|" %}
   {% for g in groups %}
     {% assign items = site.resources | where: "section", g | sort: "date" | reverse %}
     <h2>{{ g }}</h2>

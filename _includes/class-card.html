@@ -1,9 +1,11 @@
 {%- assign c = include.c -%}
+{%- assign kind = c.kind | default: "class" -%}
 {%- assign lv = site.data.levels | where: "key", c.level | first -%}
-{%- assign last = c.taught | sort: "date" | last -%}
-<li class="card" data-topics="{{ c.topics | join: ' ' }}" data-level="{{ c.level }}" data-teachers="{{ c.teachers | join: ' ' }}">
+{%- assign last = nil -%}{%- if c.taught -%}{%- assign last = c.taught | sort: "date" | last -%}{%- endif -%}
+<li class="card{% if kind == 'ball' %} card--ball{% endif %}" data-kind="{{ kind }}" data-topics="{{ c.topics | join: ' ' }}" data-level="{{ c.level }}" data-teachers="{{ c.teachers | join: ' ' }}">
+  {% if kind == "ball" %}<p class="eyebrow">Ball</p>{% endif %}
   <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
-  <p class="meta">{% include people.html keys=c.teachers short=true %} · {{ lv.name | default: c.level }}{% if last %} · last taught {% include fmt-date.html d=last.date %}{% endif %}</p>
+  <p class="meta">{% include people.html keys=c.teachers short=true %}{% if lv %} · {{ lv.name }}{% endif %}{% if last %} · {% if kind == "ball" %}{% include fmt-date.html d=last.date %}{% else %}last taught {% include fmt-date.html d=last.date %}{% endif %}{% endif %}</p>
   <p>{{ c.summary }}</p>
   <p class="tags">{% include topics.html keys=c.topics %}</p>
 </li>

@@ -5,9 +5,15 @@ permalink: /classes/
 ---
 <article>
   <h1>Classes</h1>
-  <p class="lede">Every class has one page that stays put. If a class is taught again, the new date is added there. Filter by topic, level or teacher, or see the <a href="{{ '/classes/history/' | relative_url }}">full teaching history</a>.</p>
+  <p class="lede">Classes and balls. Every class has one page that stays put; if it is taught again, the new date is added there. Filter by type, topic, level or teacher, or see the <a href="{{ '/classes/history/' | relative_url }}">full teaching history</a>.</p>
 
   <div class="filters" data-filters>
+    <div class="filter-group" role="group" aria-label="Type">
+      <span class="filter-label">Type</span>
+      <button type="button" data-filter="kind" data-value="" aria-pressed="true">All</button>
+      <button type="button" data-filter="kind" data-value="class" aria-pressed="false">Classes</button>
+      {% assign balls = site.classes | where: "kind", "ball" %}{% if balls.size > 0 %}<button type="button" data-filter="kind" data-value="ball" aria-pressed="false">Balls</button>{% endif %}
+    </div>
     <div class="filter-group" role="group" aria-label="Topic">
       <span class="filter-label">Topic</span>
       <button type="button" data-filter="topic" data-value="" aria-pressed="true">All</button>
@@ -30,5 +36,5 @@ permalink: /classes/
     {% assign sorted = site.classes | sort: "title" %}
     {% for c in sorted %}{% include class-card.html c=c %}{% endfor %}
   </ul>
-  <p class="muted" data-empty hidden>No classes match those filters yet.</p>
+  <p class="muted" data-empty hidden>Nothing matches those filters yet.</p>
 </article>

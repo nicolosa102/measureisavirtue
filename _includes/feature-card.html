@@ -2,7 +2,7 @@
 {%- assign doc = site.documents | where: "url", f.url | first -%}
 {%- if doc -%}
   {%- case doc.collection -%}
-    {%- when "classes" -%}{%- assign kind = "Class" -%}
+    {%- when "classes" -%}{%- if doc.kind == "ball" -%}{%- assign kind = "Ball" -%}{%- else -%}{%- assign kind = "Class" -%}{%- endif -%}
     {%- when "resources" -%}{%- assign kind = "Guide" -%}
     {%- when "research" -%}{%- assign kind = "Research" -%}
     {%- else -%}{%- assign kind = "Page" -%}

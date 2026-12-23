@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% include breadcrumb.html url="/classes/" label="Classes" %}
+{% if page.kind == "ball" %}{% include breadcrumb.html url="/classes/?kind=ball" label="Balls" %}{% else %}{% include breadcrumb.html url="/classes/" label="Classes" %}{% endif %}
 <article class="prose">
   <h1>{{ page.title }}</h1>
   {% assign lv = site.data.levels | where: "key", page.level | first %}
@@ -10,12 +10,12 @@ layout: default
     <p class="glance-label">At a glance</p>
     <p class="glance-summary">{{ page.summary }}</p>
     <dl>
-      <dt>Taught by</dt><dd>{% include people.html keys=page.teachers %}</dd>
-      <dt>Level</dt><dd>{{ lv.name | default: page.level }}</dd>
+      <dt>{% if page.kind == "ball" %}Hosted by{% else %}Taught by{% endif %}</dt><dd>{% include people.html keys=page.teachers %}</dd>
+      {% if lv %}<dt>Level</dt><dd>{{ lv.name }}</dd>{% endif %}
       <dt>Topics</dt><dd class="tags">{% include topics.html keys=page.topics %}</dd>
-      <dt>Taught</dt>
+      <dt>{% if page.kind == "ball" %}When{% else %}Taught{% endif %}</dt>
       <dd><ul class="taught">{% for t in taught %}<li>{% include fmt-date.html d=t.date %} · {{ t.event }}{% if t.note %} <span class="muted">({{ t.note }})</span>{% endif %}</li>{% endfor %}</ul></dd>
-      {% if page.handouts %}<dt>Handouts</dt><dd><ul class="plain">{% for h in page.handouts %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
+      {% if page.handouts %}<dt>{% if page.kind == "ball" %}Booklet &amp; set list{% else %}Handouts{% endif %}</dt><dd><ul class="plain">{% for h in page.handouts %}<li><a href="{{ h.url }}">{{ h.title }}</a></li>{% endfor %}</ul></dd>{% endif %}
     </dl>
     {% if page.covered %}
     <p class="glance-label">What's covered</p>
