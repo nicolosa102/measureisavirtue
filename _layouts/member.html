@@ -5,6 +5,7 @@ layout: default
 <article class="prose">
   <h1>{{ page.title }}</h1>
   {% if page.roles %}<p class="lede">{{ page.roles }}</p>{% endif %}
+  {% if page.op %}<p class="meta"><a href="{{ page.op }}">Atlantian Order of Precedence record ↗</a></p>{% endif %}
   {{ content }}
   {% assign mine = site.classes | where_exp: "c", "c.teachers contains page.key" | sort: "title" %}
   {% if mine.size > 0 %}

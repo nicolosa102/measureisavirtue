@@ -3,6 +3,7 @@ title: Nicolosa de Misura d'Isenfir
 key: nicolosa
 order: 4
 roles: Laurel · Cadet to Geoffrey Gamble · Shire of Isenfir
+op: https://op.atlantia.sca.org/op_ind.php?atlantian_id=3971
 summary: Renaissance dance teacher and rapier fencer, exploring where the two meet.
 ---
 > **Prototype draft.** Based on the current WordPress Home and About pages (last updated July 2024). Final text is yours to write.
